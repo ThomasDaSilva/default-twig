@@ -4642,7 +4642,7 @@ return [
     'When an order of a buyer goes over a rule of their company, the cart is frozen in an approval request: an approver of the company accepts or rejects it, and the buyer pays only once it is accepted, at the frozen prices. An order is only born from an accepted request.' => 'Quand la commande d\'un acheteur dépasse une règle de sa société, le panier est figé dans une demande de validation : un valideur de la société l\'accepte ou la refuse, et l\'acheteur ne paie qu\'une fois la demande acceptée, aux prix figés. Une commande ne naît que d\'une demande acceptée.',
     'Why it waits' => 'Pourquoi elle attend',
     'Never applies: action #%action%, placed before, always wins.' => 'Ne s\'applique jamais : l\'action n°%action%, placée avant, l\'emporte toujours.',
-    'Ignored modules (gone or switched off): %modules%' => 'Modules ignorés (disparus ou désactivés) : %modules%',
+    'Never applies while its limits name a module that is gone or switched off: %modules%' => 'Ne s\'applique jamais tant que ses limites nomment un module disparu ou désactivé : %modules%',
     'Check the stock operation of a status change' => 'Vérifier l\'opération de stock d\'un changement de statut',
     'Type an order reference and pick the status to move it to: the stock operation it would apply is shown, and nothing is moved.' => 'Saisissez une référence de commande et choisissez le statut visé : l\'opération de stock qui s\'appliquerait est affichée, rien n\'est déplacé.',
     'Order reference' => 'Référence de la commande',
