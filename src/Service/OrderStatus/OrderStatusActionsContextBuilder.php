@@ -30,6 +30,9 @@ use Thelia\Model\OrderStatus;
  */
 final readonly class OrderStatusActionsContextBuilder
 {
+    /** How many of the latest orders the check offers to pick from; an older one is typed. */
+    private const ORDERS_TO_PICK_FROM = 50;
+
     public function __construct(
         private OrderStatusActionRepository $actionRepository,
         private OrderStatusRepository $statusRepository,
@@ -116,6 +119,7 @@ final readonly class OrderStatusActionsContextBuilder
             'reference' => (string) $reference,
             'status_id' => $targetStatusId,
             'status_choices' => $choices,
+            'order_choices' => $this->orderRepository->findLatestForPicking(self::ORDERS_TO_PICK_FROM),
             'asked' => null !== $reference,
             'error' => null,
             'result' => null,

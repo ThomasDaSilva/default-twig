@@ -242,7 +242,8 @@ final readonly class OrderHistoryEntryPresenter
 
     /**
      * What the status change did to the stock, when the line says so: put back, taken out
-     * or left as it is by a stock action. A line without it (an older one) says nothing.
+     * or left as it is, and what decided it, a stock action or the fixed rule of the core.
+     * A line without it (an older one) says nothing.
      *
      * @param array<string, mixed> $payload
      */
@@ -261,7 +262,9 @@ final readonly class OrderHistoryEntryPresenter
 
         $actionId = $this->readString($payload, 'stock_action_id');
 
-        return '' === $actionId ? $stock : $stock.' '.$this->trans('by action #%action%', ['%action%' => $actionId], $locale);
+        return '' === $actionId
+            ? $stock.' '.$this->trans('by the fixed rule of the core', [], $locale)
+            : $stock.' '.$this->trans('by action #%action%', ['%action%' => $actionId], $locale);
     }
 
     /**

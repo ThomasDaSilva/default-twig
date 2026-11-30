@@ -24,6 +24,7 @@ use Propel\Runtime\Collection\ObjectCollection;
 use Propel\Runtime\Propel;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Thelia\Core\Event\TheliaEvents;
+use Thelia\Model\Map\CustomerTableMap;
 use Thelia\Model\Map\OrderProductAttributeCombinationTableMap;
 use Thelia\Model\Map\OrderTableMap;
 use Thelia\Model\Order;
@@ -127,6 +128,38 @@ final class OrderRepository
     public function findByReference(string $reference): ?Order
     {
         return OrderQuery::create()->findOneByRef($reference);
+    }
+
+    /**
+     * The latest orders, to pick the one a check is about: the reference, the customer and
+     * the day it was placed, newest first. Three columns and a join, no object.
+     *
+     * @return list<array{ref: string, customer: string, placed_on: string}>
+     */
+    public function findLatestForPicking(int $limit): array
+    {
+        $rows = OrderQuery::create()
+            ->leftJoinCustomer()
+            ->withColumn(CustomerTableMap::COL_FIRSTNAME, 'customerFirstname')
+            ->withColumn(CustomerTableMap::COL_LASTNAME, 'customerLastname')
+            ->orderByCreatedAt(Criteria::DESC)
+            ->orderById(Criteria::DESC)
+            ->limit($limit)
+            ->select(['Ref', 'CreatedAt', 'customerFirstname', 'customerLastname'])
+            ->find()
+            ->getData();
+
+        $latest = [];
+
+        foreach ($rows as $row) {
+            $latest[] = [
+                'ref' => (string) $row['Ref'],
+                'customer' => trim($row['customerFirstname'].' '.$row['customerLastname']),
+                'placed_on' => substr((string) $row['CreatedAt'], 0, 10),
+            ];
+        }
+
+        return $latest;
     }
 
     /**

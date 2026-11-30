@@ -75,6 +75,17 @@ final class OrderStatusStockRulesTest extends WebIntegrationTestCase
         self::assertStringContainsString('data-testid="order-status-stock-simulation-ref"', $html);
     }
 
+    public function testTheOrderToCheckIsPickedAmongTheLatestOrders(): void
+    {
+        $this->actAs([AdminResources::ORDER_STATUS => [AccessManager::VIEW], AdminResources::ORDER => [AccessManager::VIEW]]);
+        $order = $this->factory->order(null, ['statusCode' => OrderStatus::CODE_PAID]);
+
+        $html = $this->actionsTab($this->orderStatus(OrderStatus::CODE_PAID));
+
+        self::assertStringContainsString('list="stock-simulation-orders"', $html);
+        self::assertMatchesRegularExpression('/<datalist id="stock-simulation-orders"[^>]*>.*?<option value="'.preg_quote((string) $order->getRef(), '/').'"/s', $html);
+    }
+
     public function testAnUnknownReferenceGivesTheFormErrorAndNotAServerError(): void
     {
         $this->actAs([AdminResources::ORDER_STATUS => [AccessManager::VIEW], AdminResources::ORDER => [AccessManager::VIEW]]);
