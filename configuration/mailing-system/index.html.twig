@@ -50,20 +50,20 @@
                     <div class="row g-3">
                         <div class="col-12">
                             <div class="form-check">
-                                {{ form_widget(form.enabled, { attr: { class: 'form-check-input', disabled: edit_disabled ? 'disabled' : null } }) }}
+                                {{ form_widget(form.enabled, { attr: { class: 'form-check-input', disabled: edit_disabled } }) }}
                                 {{ form_label(form.enabled, null, { label_attr: { class: 'form-check-label' } }) }}
                             </div>
                         </div>
-                        <div class="col-md-8">{{ form_row(form.host, { attr: { disabled: edit_disabled ? 'disabled' : null } }) }}</div>
-                        <div class="col-md-4">{{ form_row(form.port, { attr: { disabled: edit_disabled ? 'disabled' : null } }) }}</div>
-                        <div class="col-md-6">{{ form_row(form.username, { attr: { disabled: edit_disabled ? 'disabled' : null } }) }}</div>
+                        <div class="col-md-8">{{ form_row(form.host, { attr: { disabled: edit_disabled } }) }}</div>
+                        <div class="col-md-4">{{ form_row(form.port, { attr: { disabled: edit_disabled } }) }}</div>
+                        <div class="col-md-6">{{ form_row(form.username, { attr: { disabled: edit_disabled } }) }}</div>
                         <div class="col-md-6">{{ form_row(form.password, {
-                            attr: { disabled: edit_disabled ? 'disabled' : null, autocomplete: 'new-password', placeholder: has_password ? 'Leave empty to keep the current password'|trans : null },
+                            attr: { disabled: edit_disabled, autocomplete: 'new-password', placeholder: has_password ? 'Leave empty to keep the current password'|trans : null },
                         }) }}</div>
-                        <div class="col-md-6">{{ form_row(form.encryption, { attr: { disabled: edit_disabled ? 'disabled' : null } }) }}</div>
-                        <div class="col-md-6">{{ form_row(form.auth_mode, { attr: { disabled: edit_disabled ? 'disabled' : null } }) }}</div>
-                        <div class="col-md-6">{{ form_row(form.timeout, { attr: { disabled: edit_disabled ? 'disabled' : null } }) }}</div>
-                        <div class="col-md-6">{{ form_row(form.source_ip, { attr: { disabled: edit_disabled ? 'disabled' : null } }) }}</div>
+                        <div class="col-md-6">{{ form_row(form.encryption, { attr: { disabled: edit_disabled } }) }}</div>
+                        <div class="col-md-6">{{ form_row(form.auth_mode, { attr: { disabled: edit_disabled } }) }}</div>
+                        <div class="col-md-6">{{ form_row(form.timeout, { attr: { disabled: edit_disabled } }) }}</div>
+                        <div class="col-md-6">{{ form_row(form.source_ip, { attr: { disabled: edit_disabled } }) }}</div>
                     </div>
                     {% if not edit_disabled %}
                         {{ component('BoSaveModeToolbar', {
