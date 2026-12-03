@@ -62,7 +62,6 @@ final class MailingSystemType extends AbstractType
             ])
             ->add('password', PasswordType::class, [
                 'required' => false,
-                'always_empty' => false,
                 'label' => $this->translator->trans('Password'),
             ])
             ->add('auth_mode', ChoiceType::class, [

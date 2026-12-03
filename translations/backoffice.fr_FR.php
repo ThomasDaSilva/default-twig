@@ -4457,4 +4457,6 @@ return [
     'The search log is turned off: no search is recorded. Turn it on in the configuration variables (search_log_enabled) to fill this screen.' => 'Le journal de recherche est désactivé : aucune recherche n\'est enregistrée. Activez-le dans les variables de configuration (search_log_enabled) pour alimenter cet écran.',
     'Trend' => 'Tendance',
     'The search log is turned off: no new search is recorded.' => 'Le journal de recherche est désactivé : aucune nouvelle recherche n\'est enregistrée.',
+    'Leave empty to keep the current password' => 'Laissez vide pour conserver le mot de passe actuel',
+    'THELIA_ENCRYPTION_KEY is not set: the SMTP password cannot be saved. Generate a key with "php Thelia thelia:secrets:generate-key" and declare it in the environment.' => 'THELIA_ENCRYPTION_KEY n\'est pas définie : le mot de passe SMTP ne peut pas être enregistré. Générez une clé avec « php Thelia thelia:secrets:generate-key » et déclarez-la dans l\'environnement.',
 ];

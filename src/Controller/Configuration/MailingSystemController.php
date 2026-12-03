@@ -51,6 +51,9 @@ final class MailingSystemController
     private const RESOURCE = AdminResources::MAILING_SYSTEM;
     private const LIST_TEMPLATE = '@BackOfficeDefaultTwig/configuration/mailing-system/index.html.twig';
     private const REDIRECT_ROUTE = 'admin.mailingSystem.default';
+    private const SMTP_PASSWORD = 'smtp.password';
+    // Named, not imported: a core without encrypted secrets does not have it.
+    private const STORED_SECRET = 'Thelia\\Core\\Security\\Encryption\\StoredSecret';
 
     public function __construct(
         private readonly AdminFormAction $action,
@@ -81,6 +84,8 @@ final class MailingSystemController
             'form' => $form->createView(),
             'edit_disabled' => ConfigQuery::isSmtpInEnv(),
             'store_email' => (string) ConfigQuery::read('store_email', ''),
+            'has_password' => '' !== $this->storedPassword(),
+            'encryption_key_missing' => $this->encryptionKeyMissing(),
         ]));
     }
 
@@ -180,7 +185,6 @@ final class MailingSystemController
             'port' => (int) (ConfigQuery::getSmtpPort() ?? 25),
             'encryption' => (string) (ConfigQuery::getSmtpEncryption() ?? ''),
             'username' => (string) (ConfigQuery::getSmtpUsername() ?? ''),
-            'password' => (string) (ConfigQuery::getSmtpPassword() ?? ''),
             'auth_mode' => (string) (ConfigQuery::getSmtpAuthMode() ?? ''),
             'timeout' => (int) (ConfigQuery::getSmtpTimeout() ?? 30),
             'source_ip' => (string) (ConfigQuery::getSmtpSourceIp() ?? ''),
@@ -196,11 +200,33 @@ final class MailingSystemController
         $event->setPort((int) ($data['port'] ?? 25));
         $event->setEncryption((string) ($data['encryption'] ?? ''));
         $event->setUsername((string) ($data['username'] ?? ''));
-        $event->setPassword((string) ($data['password'] ?? ''));
+        // The password is never sent back to the page: left empty, the stored one stays,
+        // as it is stored (encrypted or not), without being read.
+        $password = (string) ($data['password'] ?? '');
+        $event->setPassword('' === $password ? $this->storedPassword() : $password);
         $event->setAuthMode((string) ($data['auth_mode'] ?? ''));
         $event->setTimeout((int) ($data['timeout'] ?? 30));
         $event->setSourceIp((string) ($data['source_ip'] ?? ''));
 
         return $event;
+    }
+
+    private function storedPassword(): string
+    {
+        return (string) ConfigQuery::create()
+            ->filterByName(self::SMTP_PASSWORD)
+            ->select('Value')
+            ->findOne();
+    }
+
+    private function encryptionKeyMissing(): bool
+    {
+        if (!class_exists(self::STORED_SECRET)) {
+            return false;
+        }
+
+        $cipher = \call_user_func([self::STORED_SECRET, 'cipher']);
+
+        return \is_object($cipher) && method_exists($cipher, 'hasKey') && !$cipher->hasKey();
     }
 }
