@@ -5176,4 +5176,6 @@ return [
     'A tier from this quantity already exists for a combination of the product. Choose another minimum quantity or change the existing tier.' => 'Une déclinaison du produit a déjà un palier à partir de cette quantité. Choisissez une autre quantité minimale ou modifiez le palier existant.',
     'A product_ref column in place of pse_ref writes the line on every combination of the product.' => 'Une colonne product_ref à la place de pse_ref écrit la ligne sur toutes les déclinaisons du produit.',
     'A line with a product_ref column is written on every combination of the product, and counted once per combination.' => 'Une ligne avec une colonne product_ref est écrite sur toutes les déclinaisons du produit, et comptée une fois par déclinaison.',
+    'Leave empty to keep the current password' => 'Laissez vide pour conserver le mot de passe actuel',
+    'THELIA_ENCRYPTION_KEY is not set: the SMTP password cannot be saved. Generate a key with "php Thelia thelia:secrets:generate-key" and declare it in the environment.' => 'THELIA_ENCRYPTION_KEY n\'est pas définie : le mot de passe SMTP ne peut pas être enregistré. Générez une clé avec « php Thelia thelia:secrets:generate-key » et déclarez-la dans l\'environnement.',
 ];

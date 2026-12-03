@@ -35,6 +35,12 @@
                     </div>
                 {% endif %}
 
+                {% if encryption_key_missing %}
+                    <div class="alert alert-danger mb-3" data-testid="mailing-system-encryption-key-missing">
+                        {{ 'THELIA_ENCRYPTION_KEY is not set: the SMTP password cannot be saved. Generate a key with "php Thelia thelia:secrets:generate-key" and declare it in the environment.'|trans }}
+                    </div>
+                {% endif %}
+
                 <div class="alert alert-warning mb-3">
                     {{ "Be careful, we do not advise to use this interface. It's safer to put your smtp informations in your environement variables."|trans }}
                 </div>
@@ -51,7 +57,9 @@
                         <div class="col-md-8">{{ form_row(form.host, { attr: { disabled: edit_disabled ? 'disabled' : null } }) }}</div>
                         <div class="col-md-4">{{ form_row(form.port, { attr: { disabled: edit_disabled ? 'disabled' : null } }) }}</div>
                         <div class="col-md-6">{{ form_row(form.username, { attr: { disabled: edit_disabled ? 'disabled' : null } }) }}</div>
-                        <div class="col-md-6">{{ form_row(form.password, { attr: { disabled: edit_disabled ? 'disabled' : null } }) }}</div>
+                        <div class="col-md-6">{{ form_row(form.password, {
+                            attr: { disabled: edit_disabled ? 'disabled' : null, autocomplete: 'new-password', placeholder: has_password ? 'Leave empty to keep the current password'|trans : null },
+                        }) }}</div>
                         <div class="col-md-6">{{ form_row(form.encryption, { attr: { disabled: edit_disabled ? 'disabled' : null } }) }}</div>
                         <div class="col-md-6">{{ form_row(form.auth_mode, { attr: { disabled: edit_disabled ? 'disabled' : null } }) }}</div>
                         <div class="col-md-6">{{ form_row(form.timeout, { attr: { disabled: edit_disabled ? 'disabled' : null } }) }}</div>
