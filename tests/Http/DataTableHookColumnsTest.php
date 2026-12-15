@@ -96,6 +96,35 @@ final class DataTableHookColumnsTest extends WebIntegrationTestCase
         self::assertSame('datatable-orders-cell-_actions', $cells[\count($cells) - 1]);
     }
 
+    public function testTheHeaderHookIsToldTheRowsOfThePageBeforeTheirCells(): void
+    {
+        $customer = $this->factory->customer($this->factory->customerTitle());
+        $first = $this->factory->order($customer, ['statusCode' => OrderStatus::CODE_PAID]);
+        $second = $this->factory->order($customer, ['statusCode' => OrderStatus::CODE_PAID]);
+
+        $calls = [];
+        $this->listen(self::HEADER_HOOK_EVENT, static function (HookRenderEvent $event) use (&$calls): void {
+            $calls[] = ['header', $event->getArgument('row_ids')];
+        });
+        $this->listen(self::ROW_HOOK_EVENT, static function (HookRenderEvent $event) use (&$calls): void {
+            $calls[] = ['row', $event->getArgument('row_id')];
+        });
+
+        $crawler = $this->client->request('GET', '/admin/orders?q='.urlencode((string) $customer->getEmail()));
+        self::assertResponseIsSuccessful();
+
+        $printed = $crawler->filter('[data-testid="datatable-orders-table"] [data-testid="datatable-orders-row"]')
+            ->each(static fn (Crawler $row): int => (int) $row->attr('data-row-id'));
+        self::assertEqualsCanonicalizing([$first->getId(), $second->getId()], $printed);
+
+        self::assertSame('header', $calls[0][0] ?? null, 'The header hook runs before any row hook.');
+        self::assertSame($printed, array_map('intval', $calls[0][1]), 'It is told the ids of the rows, in the order they are printed.');
+        self::assertSame($printed, array_map(
+            static fn (array $call): int => (int) $call[1],
+            array_values(array_filter($calls, static fn (array $call): bool => 'row' === $call[0])),
+        ), 'Then one row hook per row, in the same order.');
+    }
+
     private function listen(string $eventName, callable $listener): void
     {
         $this->getService(EventDispatcherInterface::class)->addListener($eventName, $listener);

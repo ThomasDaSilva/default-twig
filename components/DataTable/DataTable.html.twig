@@ -73,7 +73,7 @@
                     {% endif %}
                     {% for column in columns %}
                         {% if column.key is same as(hooked_columns_before) %}
-                            {{ safe_hook(extraColumnsHeaderHook ?? ((hook ?: id) ~ '.table-header'), { table_id: id }|merge(headerHookContext)) }}
+                            {{ safe_hook(extraColumnsHeaderHook ?? ((hook ?: id) ~ '.table-header'), { table_id: id, row_ids: this.rowIds }|merge(headerHookContext)) }}
                         {% endif %}
                         <th scope="col" class="text-{{ column.cellAlign }}{{ column.kind.value == 'actions' ? ' datatable-sticky-actions' : '' }}{{ column.options.wrap|default(false) or column.options.wrap_head|default(false) ? ' bo-datatable__wrap-head' : '' }}{{ column.responsiveClass() }}{{ column.visibleFrom != 'always' ? ' d-none d-' ~ column.visibleFrom ~ '-table-cell' : '' }}">
                             {%- if column.kind.value == 'select' -%}
@@ -100,7 +100,7 @@
                         </th>
                     {% endfor %}
                     {% if hooked_columns_before is null %}
-                        {{ safe_hook(extraColumnsHeaderHook ?? ((hook ?: id) ~ '.table-header'), { table_id: id }|merge(headerHookContext)) }}
+                        {{ safe_hook(extraColumnsHeaderHook ?? ((hook ?: id) ~ '.table-header'), { table_id: id, row_ids: this.rowIds }|merge(headerHookContext)) }}
                     {% endif %}
                 </tr>
             </thead>

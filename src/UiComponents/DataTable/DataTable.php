@@ -72,7 +72,9 @@ final class DataTable
 
     /**
      * Hook name dispatched at the end of the header row to allow modules to inject extra `<th>` cells.
-     * The hook receives `{ table_id }`.
+     * The hook receives `{ table_id, row_ids }`: the ids of the rows the table is about to print, in
+     * their order, so that a module reads what its cells show for the whole page in one query
+     * before the row hooks ask for them one row at a time.
      */
     public ?string $extraColumnsHeaderHook = null;
 
@@ -119,5 +121,23 @@ final class DataTable
         $controllers = preg_split('/\s+/', $this->tbodyAttributes['data-controller'] ?? '', -1, \PREG_SPLIT_NO_EMPTY) ?: [];
 
         return \in_array('bo-sortable', $controllers, true);
+    }
+
+    /**
+     * The ids of the rows, in their order; a row without an id is left out.
+     *
+     * @return list<int|string>
+     */
+    public function getRowIds(): array
+    {
+        $ids = [];
+        foreach ($this->rows as $row) {
+            $id = $row['id'] ?? null;
+            if (\is_int($id) || \is_string($id)) {
+                $ids[] = $id;
+            }
+        }
+
+        return $ids;
     }
 }
