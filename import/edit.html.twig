@@ -26,6 +26,12 @@
                         <div class="alert alert-info">{{ import.description|bo_safe_html }}</div>
                     {% endif %}
 
+                    {% if source_export %}
+                        <p>
+                            <a href="{{ path('export.view', { id: source_export.id }) }}" data-testid="import-source-export-link"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>{{ 'Start from the export:'|trans }} <em>{{ source_export.title }}</em></a>
+                        </p>
+                    {% endif %}
+
                     {% if not handler_available %}
                         <div class="alert alert-warning" data-testid="import-handler-missing">{{ 'This import cannot be run: the module that provided it has been removed. Run "import-export:clean" to delete the exports and imports left behind.'|trans }}</div>
                     {% else %}

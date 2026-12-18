@@ -5370,4 +5370,6 @@ return [
     'Discard these changes' => 'Abandonner ces modifications',
     'This page has changes you have not saved yet. Leaving now discards them.' => 'Cette page contient des modifications non enregistrées. Si vous la quittez, elles seront perdues.',
     'This page has changes in several tabs. Save each tab first, or leave without saving them.' => 'Cette page contient des modifications dans plusieurs onglets. Enregistrez chaque onglet, ou quittez sans les enregistrer.',
+    'Start from the export:' => 'Partir de l\'export :',
+    'Import this file back:' => 'Réimporter ce fichier :',
 ];

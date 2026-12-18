@@ -39,9 +39,12 @@
                             {% set rows = [] %}
                             {% for export in category.exports %}
                                 {% set unavailable_html = export.handler_available ? '' : '<br><span class="badge text-bg-warning" data-testid="export-handler-missing">' ~ 'Unavailable: the module providing this export has been removed'|trans|e ~ '</span>' %}
+                                {% set reimports_html %}
+                                    {% for reimport in import_links[export.id]|default([]) %}<br><a class="small" href="{{ path('import.view', { id: reimport.id }) }}" data-testid="export-reimport-link"><i class="bi bi-box-arrow-in-down-right me-1" aria-hidden="true"></i>{{ 'Import this file back:'|trans }} <em>{{ reimport.title|e }}</em></a>{% endfor %}
+                                {% endset %}
                                 {% set rows = rows|merge([{
                                     'id': export.id,
-                                    'title_html': '<div class="text-wrap"><a class="fw-bold" href="' ~ path('export.view', { id: export.id })|e ~ '" data-testid="export-title-link">' ~ export.id ~ ' - ' ~ export.title|e ~ '</a>' ~ (export.description ? '<br><small class="text-muted">' ~ export.description|e ~ '</small>' : '') ~ unavailable_html ~ '</div>',
+                                    'title_html': '<div class="text-wrap"><a class="fw-bold" href="' ~ path('export.view', { id: export.id })|e ~ '" data-testid="export-title-link">' ~ export.title|e ~ '</a>' ~ (export.description ? '<br><small class="text-muted">' ~ export.description|e ~ '</small>' : '') ~ reimports_html|trim ~ unavailable_html ~ '</div>',
                                     '_actions': [ row_action('download', 'Export'|trans, path('export.view', { id: export.id }), showLabel: true) ],
                                 }]) %}
                             {% endfor %}

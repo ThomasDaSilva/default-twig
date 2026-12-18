@@ -1875,4 +1875,6 @@ return [
     'Discard these changes' => 'Discard these changes',
     'This page has changes you have not saved yet. Leaving now discards them.' => 'This page has changes you have not saved yet. Leaving now discards them.',
     'This page has changes in several tabs. Save each tab first, or leave without saving them.' => 'This page has changes in several tabs. Save each tab first, or leave without saving them.',
+    'Start from the export:' => 'Start from the export:',
+    'Import this file back:' => 'Import this file back:',
 ];

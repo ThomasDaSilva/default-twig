@@ -17,6 +17,7 @@ namespace BackOfficeDefaultTwigBundle\Controller;
 use BackOfficeDefaultTwigBundle\Repository\DataTransferRepository;
 use BackOfficeDefaultTwigBundle\Service\Admin\AdminAccessChecker;
 use BackOfficeDefaultTwigBundle\Service\Admin\DataTransferFormOptions;
+use BackOfficeDefaultTwigBundle\Service\Admin\DataTransferPairs;
 use BackOfficeDefaultTwigBundle\Service\Admin\ExportAccess;
 use BackOfficeDefaultTwigBundle\Service\Admin\ExportFilters;
 use BackOfficeDefaultTwigBundle\Service\Admin\ExportLaunchAction;
@@ -45,6 +46,7 @@ final readonly class ExportController
         private DataTransferFormOptions $formOptions,
         private ExportLaunchAction $launchAction,
         private ExportAccess $exportAccess,
+        private DataTransferPairs $pairs,
     ) {
     }
 
@@ -64,13 +66,15 @@ final readonly class ExportController
             return $denied;
         }
 
-        $this->repository->showIn($export, $this->repository->displayLocale($request));
+        $locale = $this->repository->displayLocale($request);
+        $this->repository->showIn($export, $locale);
         // The filters of the screen that opened the export, carried to the launch by the form: only for an export that takes them.
         $filters = $export->isHandlerAvailable() && $export->getHandleClassInstance() instanceof FilterableExportInterface ? ExportFilters::clean($request->query->all('filters')) : [];
 
         return new Response($this->twig->render('@BackOfficeDefaultTwig/export/edit.html.twig', [
             'export' => $export,
             'export_id' => $id,
+            'reimports' => $this->pairs->importsOf($export, $locale),
             'export_filters' => $filters,
             'serializers' => $this->formOptions->serializers($export->isHandlerAvailable() ? $export->getHandleClassInstance() : null),
             'archivers' => $this->formOptions->archivers(),

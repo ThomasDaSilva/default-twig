@@ -53,6 +53,44 @@ final readonly class DataTransferRepository
     }
 
     /**
+     * The exports of these refs, shown in the locale: one query, whatever their number.
+     *
+     * @param list<string> $refs
+     *
+     * @return array<string, Export> by ref, the refs no export has left out
+     */
+    public function findExportsByRefs(array $refs, string $locale): array
+    {
+        if ([] === $refs) {
+            return [];
+        }
+
+        $exports = [];
+        foreach (ExportQuery::create()->filterByRef($refs)->joinWithI18n($locale)->find() as $export) {
+            $this->showIn($export, $locale);
+            $exports[(string) $export->getRef()] = $export;
+        }
+
+        return $exports;
+    }
+
+    /**
+     * Every import, in the order of the list, shown in the locale: one query.
+     *
+     * @return list<Import>
+     */
+    public function findImports(string $locale): array
+    {
+        $imports = self::listOf(ImportQuery::create()->joinWithI18n($locale)->orderByImportCategoryId()->orderByPosition()->find());
+
+        foreach ($imports as $import) {
+            $this->showIn($import, $locale);
+        }
+
+        return $imports;
+    }
+
+    /**
      * @param (callable(Export): bool)|null $mayRun keeps the exports the administrator may run; every export when null
      *
      * @return list<array{id: int, title: string, exports: list<array{id: int, ref: string, title: string, description: string, position: int, handler_available: bool}>}>

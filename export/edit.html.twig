@@ -29,6 +29,12 @@
                         <div class="alert alert-info">{{ export.description|bo_safe_html }}</div>
                     {% endif %}
 
+                    {% for reimport in reimports %}
+                        <p>
+                            <a href="{{ path('import.view', { id: reimport.id }) }}" data-testid="export-reimport-link"><i class="bi bi-box-arrow-in-down-right me-1" aria-hidden="true"></i>{{ 'Import this file back:'|trans }} <em>{{ reimport.title }}</em></a>
+                        </p>
+                    {% endfor %}
+
                     {{ safe_hook('export.top', { id: export_id, type: 'page' }) }}
 
                     {% if export_filters %}

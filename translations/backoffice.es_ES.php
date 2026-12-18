@@ -1745,4 +1745,6 @@ return [
     'Discard these changes' => 'Descartar estos cambios',
     'This page has changes you have not saved yet. Leaving now discards them.' => 'Esta página tiene cambios sin guardar. Si sale ahora, se perderán.',
     'This page has changes in several tabs. Save each tab first, or leave without saving them.' => 'Esta página tiene cambios en varias pestañas. Guarde primero cada pestaña o salga sin guardarlos.',
+    'Start from the export:' => 'Partir de la exportación:',
+    'Import this file back:' => 'Volver a importar este archivo:',
 ];

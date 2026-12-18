@@ -1650,4 +1650,6 @@ return [
     'Discard these changes' => 'Zahodit tyto změny',
     'This page has changes you have not saved yet. Leaving now discards them.' => 'Tato stránka obsahuje neuložené změny. Pokud ji nyní opustíte, přijdete o ně.',
     'This page has changes in several tabs. Save each tab first, or leave without saving them.' => 'Tato stránka má změny na více kartách. Nejprve uložte každou kartu, nebo odejděte bez uložení.',
+    'Start from the export:' => 'Začít z exportu:',
+    'Import this file back:' => 'Znovu importovat tento soubor:',
 ];
