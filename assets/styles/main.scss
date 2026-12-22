@@ -866,6 +866,13 @@ td.bo-datatable__details-col {
     white-space: nowrap;
 }
 
+// On a phone the label takes the width of the text column: tighter cells keep the pinned actions off it.
+@include media-breakpoint-down(sm) {
+    .table:has(.bo-action--labelled) > :not(caption) > * > * {
+        padding-inline: .375rem;
+    }
+}
+
 // Pagination
 .pagination {
     --bs-pagination-color: #{$secondary};
