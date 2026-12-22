@@ -859,6 +859,13 @@ td.bo-datatable__details-col {
     justify-content: center;
 }
 
+// The main action of a row shows its label: the square gives way to the text.
+.bo-action--labelled:not(.dropdown-item) {
+    width: auto;
+    padding-inline: .625rem;
+    white-space: nowrap;
+}
+
 // Pagination
 .pagination {
     --bs-pagination-color: #{$secondary};

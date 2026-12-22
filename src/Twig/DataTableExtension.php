@@ -199,6 +199,7 @@ final class DataTableExtension extends AbstractExtension
         array $dataAttributes = [],
         bool $inMenu = false,
         ?string $inlineFrom = null,
+        bool $showLabel = false,
     ): RowAction {
         return new RowAction(
             kind: $kind,
@@ -210,6 +211,7 @@ final class DataTableExtension extends AbstractExtension
             dataAttributes: $dataAttributes,
             inMenu: $inMenu,
             inlineFrom: $inlineFrom,
+            showLabel: $showLabel,
         );
     }
 }

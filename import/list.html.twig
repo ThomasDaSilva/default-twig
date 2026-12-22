@@ -38,13 +38,13 @@
                             {% for import in category.imports %}
                                 {% set title_html %}
                                     <div class="text-wrap">
-                                        <strong>{{ import.id }} - {{ import.title|e }}</strong>
+                                        <a class="fw-bold" href="{{ path('import.view', { id: import.id }) }}" data-testid="import-title-link">{{ import.id }} - {{ import.title|e }}</a>
                                         {% if import.description %}<br><small class="text-muted">{{ import.description|striptags|e }}</small>{% endif %}
                                         {% if not import.handler_available %}<br><span class="badge text-bg-warning" data-testid="import-handler-missing">{{ 'Unavailable: the module providing this import has been removed'|trans }}</span>{% endif %}
                                     </div>
                                 {% endset %}
                                 {% set row_actions = [
-                                    row_action('upload', 'Import'|trans, path('import.view', { id: import.id })),
+                                    row_action('upload', 'Import'|trans, path('import.view', { id: import.id }), showLabel: true),
                                 ] %}
                                 {% if import.has_template %}
                                     {% set row_actions = row_actions|merge([

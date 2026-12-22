@@ -399,7 +399,7 @@ final class SupplierBackOfficeTest extends WebIntegrationTestCase
 
         $this->injector->setAdmin($this->restrictedAdmin([AdminResources::IMPORT => self::ALL, AdminResources::SUPPLIER => [AccessManager::VIEW]]));
         $crawler = $this->client->request('GET', '/admin/import');
-        self::assertCount(1, $crawler->filter('a[href$="/admin/import/'.$import->getId().'"]'), 'With the right on the suppliers it is listed.');
+        self::assertCount(1, $crawler->filter('a.bo-action--upload[href$="/admin/import/'.$import->getId().'"]'), 'With the right on the suppliers it is listed.');
     }
 
     public function testASupplierAlreadyLinkedToACombinationIsNotOfferedAgainAndKeepsItsLine(): void

@@ -71,27 +71,34 @@
         {% set btnClass = buttonClassByKind[action.kind]|default(buttonClassByKind['custom']) %}
         {% if action.isDisabled %}
             <button type="button"
-                    class="btn btn-sm {{ btnClass }} bo-action bo-action--{{ action.kind }} disabled"
+                    class="btn btn-sm {{ btnClass }} bo-action bo-action--{{ action.kind }}{{ action.showLabel ? ' bo-action--labelled' : '' }} disabled"
                     disabled
                     aria-disabled="true"
                     title="{{ action.label }}. {{ action.disabledReason }}"
                     aria-label="{{ action.label }}. {{ action.disabledReason }}"
                     data-testid="datatable-action-{{ action.kind }}-disabled">
-                <i class="bi {{ icon }}" aria-hidden="true"></i>
-                <span class="visually-hidden">{{ action.label }}. {{ action.disabledReason }}</span>
+                {% if action.showLabel %}
+                    <i class="bi {{ icon }} me-1" aria-hidden="true"></i>{{ action.label }}
+                {% else %}
+                    <i class="bi {{ icon }}" aria-hidden="true"></i>
+                    <span class="visually-hidden">{{ action.label }}. {{ action.disabledReason }}</span>
+                {% endif %}
             </button>
         {% else %}
         {% set tag = action.href ? 'a' : 'button' %}
         <{{ tag }}
             {% if action.href %}href="{{ action.href }}"{% else %}type="button"{% endif %}
-            class="btn btn-sm {{ btnClass }} bo-action bo-action--{{ action.kind }}"
-            title="{{ action.label }}"
-            aria-label="{{ action.label }}"
+            class="btn btn-sm {{ btnClass }} bo-action bo-action--{{ action.kind }}{{ action.showLabel ? ' bo-action--labelled' : '' }}"
+            {% if not action.showLabel %}title="{{ action.label }}" aria-label="{{ action.label }}"{% endif %}
             data-testid="datatable-action-{{ action.kind }}"
             {% if action.modalTarget %}data-bs-toggle="modal" data-bs-target="{{ action.modalTarget }}"{% endif %}
             {% for dataKey, dataValue in action.dataAttributes %}data-{{ dataKey }}="{{ dataValue }}" {% endfor %}>
-            <i class="bi {{ icon }}" aria-hidden="true"></i>
-            <span class="visually-hidden">{{ action.label }}</span>
+            {% if action.showLabel %}
+                <i class="bi {{ icon }} me-1" aria-hidden="true"></i>{{ action.label }}
+            {% else %}
+                <i class="bi {{ icon }}" aria-hidden="true"></i>
+                <span class="visually-hidden">{{ action.label }}</span>
+            {% endif %}
         </{{ tag }}>
         {% endif %}
     {% endfor %}
@@ -101,27 +108,34 @@
         {% set btnClass = buttonClassByKind[action.kind]|default(buttonClassByKind['custom']) %}
         {% if action.isDisabled %}
             <button type="button"
-                    class="btn btn-sm {{ btnClass }} bo-action bo-action--{{ action.kind }} disabled d-none d-{{ action.inlineFrom }}-inline-flex"
+                    class="btn btn-sm {{ btnClass }} bo-action bo-action--{{ action.kind }}{{ action.showLabel ? ' bo-action--labelled' : '' }} disabled d-none d-{{ action.inlineFrom }}-inline-flex"
                     disabled
                     aria-disabled="true"
                     title="{{ action.label }}. {{ action.disabledReason }}"
                     aria-label="{{ action.label }}. {{ action.disabledReason }}"
                     data-testid="datatable-action-{{ action.kind }}-disabled">
-                <i class="bi {{ icon }}" aria-hidden="true"></i>
-                <span class="visually-hidden">{{ action.label }}. {{ action.disabledReason }}</span>
+                {% if action.showLabel %}
+                    <i class="bi {{ icon }} me-1" aria-hidden="true"></i>{{ action.label }}
+                {% else %}
+                    <i class="bi {{ icon }}" aria-hidden="true"></i>
+                    <span class="visually-hidden">{{ action.label }}. {{ action.disabledReason }}</span>
+                {% endif %}
             </button>
         {% else %}
         {% set tag = action.href ? 'a' : 'button' %}
         <{{ tag }}
             {% if action.href %}href="{{ action.href }}"{% else %}type="button"{% endif %}
-            class="btn btn-sm {{ btnClass }} bo-action bo-action--{{ action.kind }} d-none d-{{ action.inlineFrom }}-inline-flex"
-            title="{{ action.label }}"
-            aria-label="{{ action.label }}"
+            class="btn btn-sm {{ btnClass }} bo-action bo-action--{{ action.kind }}{{ action.showLabel ? ' bo-action--labelled' : '' }} d-none d-{{ action.inlineFrom }}-inline-flex"
+            {% if not action.showLabel %}title="{{ action.label }}" aria-label="{{ action.label }}"{% endif %}
             data-testid="datatable-action-{{ action.kind }}-inline"
             {% if action.modalTarget %}data-bs-toggle="modal" data-bs-target="{{ action.modalTarget }}"{% endif %}
             {% for dataKey, dataValue in action.dataAttributes %}data-{{ dataKey }}="{{ dataValue }}" {% endfor %}>
-            <i class="bi {{ icon }}" aria-hidden="true"></i>
-            <span class="visually-hidden">{{ action.label }}</span>
+            {% if action.showLabel %}
+                <i class="bi {{ icon }} me-1" aria-hidden="true"></i>{{ action.label }}
+            {% else %}
+                <i class="bi {{ icon }}" aria-hidden="true"></i>
+                <span class="visually-hidden">{{ action.label }}</span>
+            {% endif %}
         </{{ tag }}>
         {% endif %}
     {% endfor %}

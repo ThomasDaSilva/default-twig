@@ -30,6 +30,8 @@ final readonly class RowAction
      * @param ?string                         $inlineFrom       Smallest Bootstrap breakpoint at which this action is shown inline, one of
      *                                                          Column::BREAKPOINT_ORDER excluding 'always'. Null (default) keeps the action inline
      *                                                          at every width. Below its breakpoint, the action moves into the kebab dropdown instead.
+     * @param bool                            $showLabel        if true, the inline button shows its label next to the glyph: for the main action of a row,
+     *                                                          which a glyph alone does not name clearly enough
      *
      * @throws \InvalidArgumentException if $inlineFrom is combined with $inMenu: true, is "always", or is not one of Column::BREAKPOINT_ORDER
      */
@@ -44,6 +46,7 @@ final readonly class RowAction
         public bool $inMenu = false,
         public ?string $disabledReason = null,
         public ?string $inlineFrom = null,
+        public bool $showLabel = false,
     ) {
         if ($this->inlineFrom !== null) {
             if ($this->inMenu) {
