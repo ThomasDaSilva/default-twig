@@ -74,7 +74,7 @@ final class ImportListActionTest extends WebIntegrationTestCase
         $this->assertEveryActionShowsItsLabel($crawler->filter('a.bo-action--upload'));
     }
 
-    public function testTheCsvTemplateStaysASecondaryGlyphOnlyAction(): void
+    public function testTheCsvTemplateIsASecondaryActionThatShowsItsLabel(): void
     {
         $crawler = $this->client->request('GET', '/admin/import');
 
@@ -83,9 +83,9 @@ final class ImportListActionTest extends WebIntegrationTestCase
         self::assertGreaterThan(0, $templates->count(), 'The test shop has an import with a CSV template.');
         $templates->each(static function (Crawler $template): void {
             self::assertStringContainsString('btn-outline-secondary', (string) $template->attr('class'));
-            self::assertCount(1, $template->filter('.visually-hidden'), 'The template link keeps its glyph alone.');
-            self::assertNotSame('', (string) $template->attr('title'));
+            self::assertStringEndsWith('/template', (string) $template->attr('href'));
         });
+        $this->assertEveryActionShowsItsLabel($templates);
     }
 
     public function testTheTitleOfAnImportOpensItsPage(): void

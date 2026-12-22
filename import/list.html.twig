@@ -48,7 +48,7 @@
                                 ] %}
                                 {% if import.has_template %}
                                     {% set row_actions = row_actions|merge([
-                                        row_action('download', 'CSV template'|trans, path('import.template', { id: import.id })),
+                                        row_action('download', 'CSV template'|trans, path('import.template', { id: import.id }), showLabel: true),
                                     ]) %}
                                 {% endif %}
                                 {% set rows = rows|merge([{
